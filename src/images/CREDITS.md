@@ -17,3 +17,12 @@ Stream photos in `streams/` are from Unsplash, free to use under the Unsplash Li
 `battery-collection.jpg` – Julia Krasnoperova, Pexels (https://www.pexels.com/photo/35520673/), free to use under the Pexels License.
 `sennebogen.jpg`, `site-aerial.jpg` – Balkan Recycling Center, own photos.
 `powerhand-video.jpg` – poster frame of the Powerhand YouTube video (https://youtu.be/zHwP5pNHj9I).
+
+Cargo photos in `cargo/` (ЖП терминал pages) are from Unsplash, free to use under the Unsplash License:
+
+| File | Photo | Author |
+|---|---|---|
+| grain.jpg | https://unsplash.com/photos/B5YRmjFv7d8 | Andrew Swarga |
+| salt.jpg | https://unsplash.com/photos/GwBwjAweuTA | Alex Girardi |
+| sand.jpg | https://unsplash.com/photos/HkxPrTZGEl8 | Valentin |
+| gravel.jpg | https://unsplash.com/photos/keRkTV8Zjms | Osman İçli |
