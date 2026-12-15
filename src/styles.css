@@ -1170,14 +1170,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 /* Hero: the real site, full width */
 .t-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--t-deep); color: #FFFFFF; }
-.t-hero__photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 55% 60%; }
+.t-hero__photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 62% 58%; }
 .t-hero::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(19, 32, 54, 0.97) 0%, rgba(19, 32, 54, 0.88) 36%, rgba(19, 32, 54, 0.45) 70%, rgba(19, 32, 54, 0.25) 100%),
+    linear-gradient(90deg, rgba(19, 32, 54, 0.97) 0%, rgba(19, 32, 54, 0.86) 34%, rgba(19, 32, 54, 0.36) 66%, rgba(19, 32, 54, 0.12) 100%),
     linear-gradient(0deg, #132036 0%, rgba(19, 32, 54, 0) 45%);
 }
 .t-hero__inner { min-height: min(76vh, 660px); display: flex; flex-direction: column; justify-content: center; padding-top: 88px; padding-bottom: 104px; }
@@ -1252,6 +1252,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* Services: an index of operations, not a card grid */
 .svc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 40px 88px; align-items: start; }
 .svc__intro { position: sticky; top: 150px; display: flex; flex-direction: column; gap: 16px; }
+.svc__photo { margin: 8px 0 0; }
+.svc__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 30% 50%; border-radius: var(--radius-lg); }
 .svc__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .svc__link { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px 32px; padding: 28px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
 .svc__link .pict { grid-row: 1 / span 3; margin-top: 2px; }
@@ -1337,7 +1339,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* Inner-page hero */
 .t-subhero { position: relative; isolation: isolate; overflow: hidden; background: var(--t-deep); color: #FFFFFF; }
 .t-subhero__photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-.t-subhero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(19, 32, 54, 0.97) 0%, rgba(19, 32, 54, 0.9) 45%, rgba(19, 32, 54, 0.6) 100%); }
+.t-subhero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(19, 32, 54, 0.97) 0%, rgba(19, 32, 54, 0.88) 42%, rgba(19, 32, 54, 0.5) 100%); }
 .t-subhero__inner { display: flex; flex-direction: column; gap: 20px; padding-top: clamp(44px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 80px); }
 .t-subhero .breadcrumb, .t-subhero .breadcrumb a { color: var(--text-on-dark-muted); }
 .t-subhero__title { margin: 0; font-size: clamp(32px, 4.2vw, 54px); line-height: 1.06; font-weight: 700; letter-spacing: -0.025em; max-width: 19ch; text-wrap: balance; }
@@ -1433,6 +1435,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 @media (max-width: 1000px) {
   .svc { grid-template-columns: 1fr; }
   .svc__intro { position: static; }
+  .svc__photo img { aspect-ratio: 16 / 9; }
   .cargo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .t-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .t-story, .t-cta__inner, .terminal-band__inner { grid-template-columns: 1fr; }
@@ -1445,6 +1448,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 @media (max-width: 640px) {
   .t-hero__inner { min-height: 0; padding-top: 56px; padding-bottom: 72px; }
+  .t-hero::before { background: linear-gradient(180deg, rgba(19, 32, 54, 0.62) 0%, rgba(19, 32, 54, 0.86) 38%, rgba(19, 32, 54, 0.93) 70%, #132036 100%); }
+  .t-subhero::before { background: linear-gradient(180deg, rgba(19, 32, 54, 0.8) 0%, rgba(19, 32, 54, 0.92) 50%, rgba(19, 32, 54, 0.96) 100%); }
   .t-hero__lead, .t-subhero__lead { font-size: 16px; line-height: 25px; }
   .t-hero .btn { width: 100%; }
   .siding__drawing { margin-top: 32px; }

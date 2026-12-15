@@ -16,6 +16,7 @@ Stream photos in `streams/` are from Unsplash, free to use under the Unsplash Li
 
 `battery-collection.jpg` – Julia Krasnoperova, Pexels (https://www.pexels.com/photo/35520673/), free to use under the Pexels License.
 `sennebogen.jpg`, `site-aerial.jpg` – Balkan Recycling Center, own photos.
+`terminal-siding*.jpg`, `terminal-wagons-truck*.jpg`, `terminal-loading*.jpg`, `site-loading-wagons*.jpg` – Balkan Recycling Center, own photos (retouched: tone and local contrast, light noise reduction, crop; licence plate blurred; metadata removed).
 `powerhand-video.jpg` – poster frame of the Powerhand YouTube video (https://youtu.be/zHwP5pNHj9I).
 
 Cargo photos in `cargo/` (ЖП терминал pages) are from Unsplash, free to use under the Unsplash License:
