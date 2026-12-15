@@ -29,7 +29,7 @@ const TELEPHONE = '+359 877 775 577';
 // form's endpoint, e.g. 'xqkrabcd' for https://formspree.io/f/xqkrabcd.
 // While it is empty, sending a form opens the visitor's e-mail program with
 // the enquiry already written to EMAIL.
-const FORMSPREE_FORM_ID = '';
+const FORMSPREE_FORM_ID = 'xeakkvvw';
 const FORM_ACTION = FORMSPREE_FORM_ID ? `https://formspree.io/f/${FORMSPREE_FORM_ID}` : `mailto:${EMAIL}`;
 
 const SECTIONS = {
