@@ -21,6 +21,17 @@ const out = join(root, 'dist');
 export const SITE_URL = 'https://www.balkanrecyclingcenter.com';
 const DEFAULT_IMAGE = '/images/hero-site.jpg';
 
+const EMAIL = 'balkanrecyclingcenter@gmail.com';
+const TELEPHONE = '+359 877 775 577';
+
+// Formspree form that receives the enquiries from the site's three forms
+// (contact, terminal inquiry, home). Paste its ID: the part after /f/ in the
+// form's endpoint, e.g. 'xqkrabcd' for https://formspree.io/f/xqkrabcd.
+// While it is empty, sending a form opens the visitor's e-mail program with
+// the enquiry already written to EMAIL.
+const FORMSPREE_FORM_ID = '';
+const FORM_ACTION = FORMSPREE_FORM_ID ? `https://formspree.io/f/${FORMSPREE_FORM_ID}` : `mailto:${EMAIL}`;
+
 const SECTIONS = {
   recycling: {
     nav: [
@@ -52,7 +63,8 @@ const ORGANIZATION = {
   alternateName: 'Балкански център за рециклиране',
   legalName: '„Балкански център за рециклиране“ ЕООД',
   url: `${SITE_URL}/`,
-  email: 'balkanrecyclingcenter@gmail.com',
+  email: EMAIL,
+  telephone: TELEPHONE,
   identifier: 'ЕИК 202547155',
   address: {
     '@type': 'PostalAddress',
@@ -74,7 +86,8 @@ const TERMINAL = {
     'Претоварване вагон – камион, разтоварване и товарене на вагони, временно съхранение и претегляне на насипни товари в София. Индустриален ЖП клон за до 17 вагона, ЖП везна 120 т, автокантар 60 т.',
   url: `${SITE_URL}/zhp-terminal`,
   image: `${SITE_URL}/images/site-aerial.jpg`,
-  email: 'balkanrecyclingcenter@gmail.com',
+  email: EMAIL,
+  telephone: TELEPHONE,
   address: ORGANIZATION.address,
   areaServed: { '@type': 'Country', name: 'България' },
   parentOrganization: { '@id': ORGANIZATION['@id'], name: ORGANIZATION.name },
@@ -180,7 +193,8 @@ async function build() {
     const meta = JSON.parse(match[1]);
     const section = meta.section ?? 'recycling';
     if (!SECTIONS[section]) throw new Error(`${file}: unknown section "${section}"`);
-    const content = raw.slice(match[0].length);
+    let content = raw.slice(match[0].length).replaceAll('{{form_action}}', FORM_ACTION);
+    if (content.includes('data-enquiry')) content += '\n<script src="/forms.js" defer></script>';
     const path = urlPath(file);
     const [ctaLabel, ctaHref] = SECTIONS[section].cta;
 
@@ -233,6 +247,7 @@ async function build() {
 
   await copyFile(join(src, 'styles.css'), join(out, 'styles.css'));
   await copyFile(join(src, 'favicon.svg'), join(out, 'favicon.svg'));
+  await copyFile(join(src, 'forms.js'), join(out, 'forms.js'));
   await cp(join(src, 'images'), join(out, 'images'), { recursive: true });
   console.log(`Built ${pages.length} pages into dist/`);
 }

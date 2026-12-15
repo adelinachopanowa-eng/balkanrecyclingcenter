@@ -10,36 +10,39 @@
 <section class="t-form-section">
 <div class="container">
 <div class="contact-layout">
-<form class="card form contact-form">
+<form class="card form contact-form" action="{{form_action}}" method="post" data-enquiry="contact" novalidate>
+<input type="hidden" name="_subject" value="Запитване от сайта – партньорство по рециклиране">
+<div class="form__trap" aria-hidden="true"><label>Не попълвайте това поле <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
 <div class="field">
 <label for="c-name">Име</label>
-<input id="c-name" name="name" type="text" autocomplete="name">
+<input id="c-name" name="Име" type="text" autocomplete="name" required data-error="Напишете вашето име.">
 </div>
 <div class="field">
 <label for="c-company">Фирма</label>
-<input id="c-company" name="company" type="text" autocomplete="organization">
+<input id="c-company" name="Фирма" type="text" autocomplete="organization">
 </div>
 <fieldset>
 <legend>Вие сте</legend>
 <div class="choice-group">
-<label class="choice"><input type="radio" name="type" value="oo" checked>Организация по оползотворяване</label>
-<label class="choice"><input type="radio" name="type" value="producer">Вносител / производител</label>
-<label class="choice"><input type="radio" name="type" value="terminal">ЖП терминал / насипни товари</label>
-<label class="choice"><input type="radio" name="type" value="other">Друго</label>
+<label class="choice"><input type="radio" name="Вие сте" value="Организация по оползотворяване" checked>Организация по оползотворяване</label>
+<label class="choice"><input type="radio" name="Вие сте" value="Вносител / производител">Вносител / производител</label>
+<label class="choice"><input type="radio" name="Вие сте" value="ЖП терминал / насипни товари">ЖП терминал / насипни товари</label>
+<label class="choice"><input type="radio" name="Вие сте" value="Друго">Друго</label>
 </div>
 </fieldset>
 <div class="field field--full">
 <label for="c-tons">Поток и необходими количества по категории</label>
-<input id="c-tons" name="tons" type="text" placeholder="напр. хладилни уреди – 120 т, лампи – 15 т" aria-describedby="c-tons-hint">
+<input id="c-tons" name="Поток и количества" type="text" placeholder="напр. хладилни уреди – 120 т, лампи – 15 т" aria-describedby="c-tons-hint">
 <span id="c-tons-hint" class="field__hint">Ако още не знаете точните количества, напишете приблизително.</span>
 </div>
 <div class="field">
 <label for="c-contact">Телефон или e-mail</label>
-<input id="c-contact" name="contact" type="text">
+<input id="c-contact" name="Телефон или e-mail" type="text" data-contact data-error="Оставете телефон или e-mail, за да ви отговорим.">
 </div>
 <div class="field">
 <label for="c-when">Кога ви трябват количествата</label>
-<select id="c-when" name="when">
+<select id="c-when" name="Кога">
 <option>За 2027</option>
 <option>За подновяване на разрешение</option>
 <option>За няколко години напред</option>
@@ -47,7 +50,7 @@
 </div>
 <div class="field field--full">
 <label for="c-msg">Съобщение <span class="field__optional">(по желание)</span></label>
-<textarea id="c-msg" name="message" rows="4"></textarea>
+<textarea id="c-msg" name="Съобщение" rows="4"></textarea>
 </div>
 <div class="form__actions">
 <button type="submit" class="btn btn--primary">Свържете се за партньорство</button>
@@ -58,6 +61,7 @@
 <span class="t-aside-title">Партньорства</span>
 <span class="manager-card__role">Договори с организации по оползотворяване и вносители</span>
 <div class="manager-card__contacts">
+<a href="tel:+359877775577" style="text-decoration: none">0877&nbsp;775&nbsp;577</a>
 <a href="mailto:balkanrecyclingcenter@gmail.com" style="text-decoration: none">balkanrecyclingcenter@gmail.com</a>
 </div>
 </div>

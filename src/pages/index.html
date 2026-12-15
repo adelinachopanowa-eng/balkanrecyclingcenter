@@ -220,22 +220,26 @@ document.querySelectorAll('.video-embed').forEach(function (box) {
 <p class="t-cta__text">Опишете накратко целите и необходимите количества. Ще се свържем с вас, за да обсъдим най-подходящото решение.</p>
 <dl class="t-cta__contact">
 <div><dt>Адрес</dt><dd>ул. „Проф. Иван Георгов“ № 1, промишлена зона Военна рампа, 1220 София</dd></div>
+<div><dt>Телефон</dt><dd><a href="tel:+359877775577">0877&nbsp;775&nbsp;577</a></dd></div>
 <div><dt>E-mail</dt><dd><a href="mailto:balkanrecyclingcenter@gmail.com">balkanrecyclingcenter@gmail.com</a></dd></div>
 <div><dt>Разрешение</dt><dd>№ 12-ДО-1500-00 от 23.08.2023 г., РИОСВ – София</dd></div>
 </dl>
 </div>
-<form class="form contact-band__form" action="/contact">
+<form class="form contact-band__form" action="{{form_action}}" method="post" data-enquiry="home" novalidate>
+<input type="hidden" name="_subject" value="Запитване от началната страница – рециклиране">
+<div class="form__trap" aria-hidden="true"><label>Не попълвайте това поле <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
 <div class="field">
 <label for="h-name">Име</label>
-<input id="h-name" name="name" type="text" autocomplete="name">
+<input id="h-name" name="Име" type="text" autocomplete="name" required data-error="Напишете вашето име.">
 </div>
 <div class="field">
 <label for="h-company">Фирма</label>
-<input id="h-company" name="company" type="text" autocomplete="organization">
+<input id="h-company" name="Фирма" type="text" autocomplete="organization">
 </div>
 <div class="field">
 <label for="h-stream">Поток</label>
-<select id="h-stream" name="stream">
+<select id="h-stream" name="Поток">
 <option>Метални опаковки</option>
 <option>ИУЕЕО – кат. 1 (топлообмен)</option>
 <option>ИУЕЕО – кат. 2–6</option>
@@ -247,11 +251,11 @@ document.querySelectorAll('.video-embed').forEach(function (box) {
 </div>
 <div class="field">
 <label for="h-tons">Необходими количества</label>
-<input id="h-tons" name="tons" type="text" placeholder="напр. 120 т, кат. 1">
+<input id="h-tons" name="Количества" type="text" placeholder="напр. 120 т, кат. 1">
 </div>
 <div class="field field--full">
 <label for="h-contact">Телефон или e-mail</label>
-<input id="h-contact" name="contact" type="text">
+<input id="h-contact" name="Телефон или e-mail" type="text" data-contact data-error="Оставете телефон или e-mail, за да ви отговорим.">
 </div>
 <div class="form__actions">
 <button type="submit" class="btn btn--primary">Свържете се за партньорство</button>

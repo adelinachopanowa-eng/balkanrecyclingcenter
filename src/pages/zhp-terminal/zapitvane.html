@@ -10,35 +10,38 @@
 <section class="t-form-section">
 <div class="container">
 <div class="contact-layout">
-<form class="card form contact-form">
+<form class="card form contact-form" action="{{form_action}}" method="post" data-enquiry="terminal" novalidate>
+<input type="hidden" name="_subject" value="Запитване – ЖП терминал Военна рампа">
+<div class="form__trap" aria-hidden="true"><label>Не попълвайте това поле <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
 <div class="field">
 <label for="t-name">Име</label>
-<input id="t-name" name="name" type="text" autocomplete="name">
+<input id="t-name" name="Име" type="text" autocomplete="name" required data-error="Напишете вашето име.">
 </div>
 <div class="field">
 <label for="t-company">Фирма</label>
-<input id="t-company" name="company" type="text" autocomplete="organization">
+<input id="t-company" name="Фирма" type="text" autocomplete="organization">
 </div>
 <div class="field">
 <label for="t-phone">Телефон</label>
-<input id="t-phone" name="phone" type="tel" autocomplete="tel">
+<input id="t-phone" name="Телефон" type="tel" autocomplete="tel" data-contact data-error="Оставете телефон или e-mail, за да ви отговорим.">
 </div>
 <div class="field">
 <label for="t-email">E-mail</label>
-<input id="t-email" name="email" type="email" autocomplete="email">
+<input id="t-email" name="E-mail" type="email" autocomplete="email" data-contact>
 </div>
 <fieldset>
 <legend>Какво ви трябва</legend>
 <div class="choice-group">
-<label class="choice"><input type="checkbox" name="service" value="wagon-truck">Вагон → камион</label>
-<label class="choice"><input type="checkbox" name="service" value="truck-wagon">Камион → вагон</label>
-<label class="choice"><input type="checkbox" name="service" value="storage">Временно съхранение</label>
-<label class="choice"><input type="checkbox" name="service" value="weighing">Само претегляне</label>
+<label class="choice"><input type="checkbox" name="Услуга" value="Вагон → камион">Вагон → камион</label>
+<label class="choice"><input type="checkbox" name="Услуга" value="Камион → вагон">Камион → вагон</label>
+<label class="choice"><input type="checkbox" name="Услуга" value="Временно съхранение">Временно съхранение</label>
+<label class="choice"><input type="checkbox" name="Услуга" value="Само претегляне">Само претегляне</label>
 </div>
 </fieldset>
 <div class="field">
 <label for="t-cargo">Товар</label>
-<select id="t-cargo" name="cargo">
+<select id="t-cargo" name="Товар">
 <option>Зърнени и маслодайни култури</option>
 <option>Сол</option>
 <option>Пясък</option>
@@ -48,19 +51,19 @@
 </div>
 <div class="field">
 <label for="t-tons">Количество</label>
-<input id="t-tons" name="tons" type="text" placeholder="напр. 1 200 т">
+<input id="t-tons" name="Количество" type="text" placeholder="напр. 1 200 т">
 </div>
 <div class="field">
 <label for="t-wagons">Брой вагони <span class="field__optional">(ако знаете)</span></label>
-<input id="t-wagons" name="wagons" type="text" inputmode="numeric" placeholder="напр. 20">
+<input id="t-wagons" name="Брой вагони" type="text" inputmode="numeric" placeholder="напр. 20">
 </div>
 <div class="field">
 <label for="t-when">Кога</label>
-<input id="t-when" name="when" type="text" placeholder="напр. през март, всеки месец">
+<input id="t-when" name="Кога" type="text" placeholder="напр. през март, всеки месец">
 </div>
 <div class="field field--full">
 <label for="t-msg">Съобщение <span class="field__optional">(по желание)</span></label>
-<textarea id="t-msg" name="message" rows="4" placeholder="Вид на вагоните, срок на съхранение, откъде и накъде е товарът…"></textarea>
+<textarea id="t-msg" name="Съобщение" rows="4" placeholder="Вид на вагоните, срок на съхранение, откъде и накъде е товарът…"></textarea>
 </div>
 <div class="form__actions">
 <button type="submit" class="btn btn--primary">Изпратете запитване</button>
@@ -71,6 +74,7 @@
 <span class="t-aside-title">ЖП терминал Военна рампа</span>
 <span class="manager-card__role">Претоварване, съхранение и претегляне на насипни товари</span>
 <div class="manager-card__contacts">
+<a href="tel:+359877775577" style="text-decoration: none">0877&nbsp;775&nbsp;577</a>
 <a href="mailto:balkanrecyclingcenter@gmail.com" style="text-decoration: none">balkanrecyclingcenter@gmail.com</a>
 </div>
 </div>
