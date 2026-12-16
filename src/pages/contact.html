@@ -1,41 +1,48 @@
 <!-- page: {"title": "Контакт и запитване – Balkan Recycling Center", "active": "contact", "description": "Свържете се с нас за партньорство в изпълнението на целите по рециклиране."} -->
-<section class="section--subtle">
-<div class="container contact-hero__inner">
-<div class="stack gap-16" style="max-width: 720px">
-<nav class="breadcrumb" aria-label="Път"><a href="index.html">Начало</a> / Контакт</nav>
-<h1 class="h1">Свържете се за партньорство</h1>
-<p class="lead">Опишете накратко вашите цели и потребности. Наш специалист ще се свърже с вас, за да обсъдим най-подходящото решение.</p>
+<section class="t-subhero">
+<div class="container t-subhero__inner">
+<nav class="breadcrumb" aria-label="Път"><a href="/">Начало</a> / Контакт</nav>
+<h1 class="t-subhero__title">Свържете се за партньорство</h1>
+<p class="t-subhero__lead">Опишете накратко вашите цели и потребности. Наш специалист ще се свърже с вас, за да обсъдим най-подходящото решение.</p>
 </div>
+</section>
+
+<section class="t-form-section">
+<div class="container">
 <div class="contact-layout">
-<form class="card form contact-form">
+<form class="card form contact-form" action="{{form_action}}" method="post" data-enquiry="contact" novalidate>
+<input type="hidden" name="_subject" value="Запитване от сайта – партньорство по рециклиране">
+<div class="form__trap" aria-hidden="true"><label>Не попълвайте това поле <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
 <div class="field">
 <label for="c-name">Име</label>
-<input id="c-name" name="name" type="text" autocomplete="name">
+<input id="c-name" name="Име" type="text" autocomplete="name" required data-error="Напишете вашето име.">
 </div>
 <div class="field">
 <label for="c-company">Фирма</label>
-<input id="c-company" name="company" type="text" autocomplete="organization">
+<input id="c-company" name="Фирма" type="text" autocomplete="organization">
 </div>
 <fieldset>
 <legend>Вие сте</legend>
 <div class="choice-group">
-<label class="choice"><input type="radio" name="type" value="oo" checked>Организация по оползотворяване</label>
-<label class="choice"><input type="radio" name="type" value="producer">Вносител / производител</label>
-<label class="choice"><input type="radio" name="type" value="other">Друго</label>
+<label class="choice"><input type="radio" name="Вие сте" value="Организация по оползотворяване" checked>Организация по оползотворяване</label>
+<label class="choice"><input type="radio" name="Вие сте" value="Вносител / производител">Вносител / производител</label>
+<label class="choice"><input type="radio" name="Вие сте" value="ЖП терминал / насипни товари">ЖП терминал / насипни товари</label>
+<label class="choice"><input type="radio" name="Вие сте" value="Друго">Друго</label>
 </div>
 </fieldset>
 <div class="field field--full">
 <label for="c-tons">Поток и необходими количества по категории</label>
-<input id="c-tons" name="tons" type="text" placeholder="напр. хладилни уреди – 120 т, лампи – 15 т" aria-describedby="c-tons-hint">
+<input id="c-tons" name="Поток и количества" type="text" placeholder="напр. хладилни уреди – 120 т, лампи – 15 т" aria-describedby="c-tons-hint">
 <span id="c-tons-hint" class="field__hint">Ако още не знаете точните количества, напишете приблизително.</span>
 </div>
 <div class="field">
 <label for="c-contact">Телефон или e-mail</label>
-<input id="c-contact" name="contact" type="text">
+<input id="c-contact" name="Телефон или e-mail" type="text" data-contact data-error="Оставете телефон или e-mail, за да ви отговорим.">
 </div>
 <div class="field">
 <label for="c-when">Кога ви трябват количествата</label>
-<select id="c-when" name="when">
+<select id="c-when" name="Кога">
 <option>За 2027</option>
 <option>За подновяване на разрешение</option>
 <option>За няколко години напред</option>
@@ -43,7 +50,7 @@
 </div>
 <div class="field field--full">
 <label for="c-msg">Съобщение <span class="field__optional">(по желание)</span></label>
-<textarea id="c-msg" name="message" rows="4"></textarea>
+<textarea id="c-msg" name="Съобщение" rows="4"></textarea>
 </div>
 <div class="form__actions">
 <button type="submit" class="btn btn--primary">Свържете се за партньорство</button>
@@ -51,9 +58,10 @@
 </form>
 <aside class="contact-aside">
 <div class="manager-card">
-<span class="eyebrow eyebrow--on-dark">ПАРТНЬОРСТВА</span>
+<span class="t-aside-title">Партньорства</span>
 <span class="manager-card__role">Договори с организации по оползотворяване и вносители</span>
 <div class="manager-card__contacts">
+<a href="tel:+359877775577" style="text-decoration: none">0877&nbsp;775&nbsp;577</a>
 <a href="mailto:balkanrecyclingcenter@gmail.com" style="text-decoration: none">balkanrecyclingcenter@gmail.com</a>
 </div>
 </div>
@@ -61,6 +69,11 @@
 <span class="aside-card__title">Отчетност и одит</span>
 <span class="aside-card__text">За еколози и одитори на клиентите: справки, кодове, документи.</span>
 <span class="tabular" style="font-size: 15px">[audit@domain.bg]</span>
+</div>
+<div class="card aside-card" style="gap: 12px">
+<span class="aside-card__title">Претоварване на насипни товари?</span>
+<span class="aside-card__text">За ЖП терминала – претоварване вагон – камион, съхранение и претегляне – използвайте отделната форма.</span>
+<a href="/zhp-terminal/zapitvane" class="btn btn--outline btn--sm">Запитване към ЖП терминала</a>
 </div>
 <div class="card aside-card" style="gap: 12px">
 <span class="aside-card__title">Искате да видите площадката?</span>
@@ -77,20 +90,19 @@
 </div>
 </section>
 
-<section class="section">
-<div class="container location">
-<div class="location__info">
-<h2 class="h2">Площадка и работно време</h2>
-<div class="location__details">
-<strong>Площадка № 1 – София</strong>
-<span>ул. „Проф. Иван Георгов“ № 1, р-н Сердика, 1220 София</span>
-<span>Промишлена зона „НПЗ Военна рампа – изток“ · 10 000 м²</span>
-<span>Приемане: Пон – Пет, [08:00 – 17:00]</span>
-</div>
-</div>
-<figure class="site-photo location__map">
-<img src="images/site-aerial.jpg" width="1600" height="755" alt="Площадката на Balkan Recycling Center в София, снимана отвисоко: железопътна линия, кантар, камиони и складови площи" loading="lazy" decoding="async">
-<figcaption>Площадката ни в София – 10 000 м² с железопътен достъп</figcaption>
+<section class="section" id="ploshtadka">
+<div class="container t-story">
+<figure class="t-story__photo">
+<img src="/images/site-aerial.jpg" width="1600" height="755" alt="Площадката на Balkan Recycling Center в София, снимана отвисоко: железопътна линия, кантар, камиони и складови площи" loading="lazy" decoding="async">
 </figure>
+<div class="t-story__copy">
+<h2 class="h2">Площадка и работно време</h2>
+<dl class="t-points">
+<div><dt>Площадка № 1 – София</dt><dd>ул. „Проф. Иван Георгов“ № 1, р-н Сердика, 1220 София</dd></div>
+<div><dt>Промишлена зона</dt><dd>„НПЗ Военна рампа – изток“ · 10 000 м²</dd></div>
+<div><dt>Приемане</dt><dd>Пон – Пет, [08:00 – 17:00]</dd></div>
+</dl>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=%D1%83%D0%BB.+%D0%9F%D1%80%D0%BE%D1%84.+%D0%98%D0%B2%D0%B0%D0%BD+%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%BE%D0%B2+1%2C+1220+%D0%A1%D0%BE%D1%84%D0%B8%D1%8F" class="btn btn--outline btn--md" target="_blank" rel="noopener">Отворете в Google Maps</a>
+</div>
 </div>
 </section>

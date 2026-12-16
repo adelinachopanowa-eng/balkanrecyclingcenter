@@ -1,0 +1,97 @@
+<!-- page: {"title": "Запитване – ЖП терминал Военна рампа, София", "section": "terminal", "active": "inquiry", "image": "/images/site-aerial.jpg", "description": "Изпратете запитване за претоварване вагон – камион, разтоварване на вагони, съхранение или претегляне на насипни товари във Военна рампа, София."} -->
+<section class="t-subhero">
+<div class="container t-subhero__inner">
+<nav class="breadcrumb" aria-label="Път"><a href="/zhp-terminal">ЖП терминал</a> / Запитване</nav>
+<h1 class="t-subhero__title">Запитване за товаро-разтоварни операции</h1>
+<p class="t-subhero__lead">Опишете товара, количествата и сроковете. Ще се свържем с вас, за да обсъдим операцията и условията.</p>
+</div>
+</section>
+
+<section class="t-form-section">
+<div class="container">
+<div class="contact-layout">
+<form class="card form contact-form" action="{{form_action}}" method="post" data-enquiry="terminal" novalidate>
+<input type="hidden" name="_subject" value="Запитване – ЖП терминал Военна рампа">
+<div class="form__trap" aria-hidden="true"><label>Не попълвайте това поле <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
+<div class="field">
+<label for="t-name">Име</label>
+<input id="t-name" name="Име" type="text" autocomplete="name" required data-error="Напишете вашето име.">
+</div>
+<div class="field">
+<label for="t-company">Фирма</label>
+<input id="t-company" name="Фирма" type="text" autocomplete="organization">
+</div>
+<div class="field">
+<label for="t-phone">Телефон</label>
+<input id="t-phone" name="Телефон" type="tel" autocomplete="tel" data-contact data-error="Оставете телефон или e-mail, за да ви отговорим.">
+</div>
+<div class="field">
+<label for="t-email">E-mail</label>
+<input id="t-email" name="E-mail" type="email" autocomplete="email" data-contact>
+</div>
+<fieldset>
+<legend>Какво ви трябва</legend>
+<div class="choice-group">
+<label class="choice"><input type="checkbox" name="Услуга" value="Вагон → камион">Вагон → камион</label>
+<label class="choice"><input type="checkbox" name="Услуга" value="Камион → вагон">Камион → вагон</label>
+<label class="choice"><input type="checkbox" name="Услуга" value="Временно съхранение">Временно съхранение</label>
+<label class="choice"><input type="checkbox" name="Услуга" value="Само претегляне">Само претегляне</label>
+</div>
+</fieldset>
+<div class="field">
+<label for="t-cargo">Товар</label>
+<select id="t-cargo" name="Товар">
+<option>Зърнени и маслодайни култури</option>
+<option>Сол</option>
+<option>Пясък</option>
+<option>Чакъл / трошен камък</option>
+<option>Друг насипен товар</option>
+</select>
+</div>
+<div class="field">
+<label for="t-tons">Количество</label>
+<input id="t-tons" name="Количество" type="text" placeholder="напр. 1 200 т">
+</div>
+<div class="field">
+<label for="t-wagons">Брой вагони <span class="field__optional">(ако знаете)</span></label>
+<input id="t-wagons" name="Брой вагони" type="text" inputmode="numeric" placeholder="напр. 20">
+</div>
+<div class="field">
+<label for="t-when">Кога</label>
+<input id="t-when" name="Кога" type="text" placeholder="напр. през март, всеки месец">
+</div>
+<div class="field field--full">
+<label for="t-msg">Съобщение <span class="field__optional">(по желание)</span></label>
+<textarea id="t-msg" name="Съобщение" rows="4" placeholder="Вид на вагоните, срок на съхранение, откъде и накъде е товарът…"></textarea>
+</div>
+<div class="form__actions">
+<button type="submit" class="btn btn--primary">Изпратете запитване</button>
+</div>
+</form>
+<aside class="contact-aside">
+<div class="manager-card">
+<span class="t-aside-title">ЖП терминал Военна рампа</span>
+<span class="manager-card__role">Претоварване, съхранение и претегляне на насипни товари</span>
+<div class="manager-card__contacts">
+<a href="tel:+359877775577" style="text-decoration: none">0877&nbsp;775&nbsp;577</a>
+<a href="mailto:balkanrecyclingcenter@gmail.com" style="text-decoration: none">balkanrecyclingcenter@gmail.com</a>
+</div>
+</div>
+<div class="card aside-card" id="kak-da-stignete">
+<span class="aside-card__title">Къде се намираме</span>
+<span class="aside-card__text">ул. „Проф. Иван Георгов“ № 1, р-н Сердика, 1220 София – промишлена зона Военна рампа. Вход за тежкотоварни камиони.</span>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=%D1%83%D0%BB.+%D0%9F%D1%80%D0%BE%D1%84.+%D0%98%D0%B2%D0%B0%D0%BD+%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%BE%D0%B2+1%2C+1220+%D0%A1%D0%BE%D1%84%D0%B8%D1%8F" class="btn btn--outline btn--sm" target="_blank" rel="noopener">Отворете в Google Maps</a>
+</div>
+<div class="card aside-card">
+<span class="aside-card__title">Работно време</span>
+<span class="aside-card__text">Пон – Пет, [08:00 – 17:00]. Операциите с вагони и камиони се съгласуват предварително.</span>
+</div>
+<div class="company-meta">
+<strong>„Балкански център за рециклиране“ ЕООД</strong>
+<span>ЕИК 202547155 · ул. „Проф. Иван Георгов“ № 1, р-н Сердика, 1220 София</span>
+</div>
+</aside>
+</div>
+</div>
+</section>
