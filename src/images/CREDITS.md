@@ -27,3 +27,7 @@ Cargo photos in `cargo/` (ЖП терминал pages) are from Unsplash, free t
 | salt.jpg | https://unsplash.com/photos/GwBwjAweuTA | Alex Girardi |
 | sand.jpg | https://unsplash.com/photos/HkxPrTZGEl8 | Valentin |
 | gravel.jpg | https://unsplash.com/photos/keRkTV8Zjms | Osman İçli |
+
+## Video poster
+
+- `video-bunker.jpg`, `video-bunker-640.jpg` – frame at 0:38 of the video "Загрузчик вагонов БНП-3 – бункер наземный перегрузочный" by Завод Кобзаренко (https://www.youtube.com/watch?v=ylFw1T8GrDs). Used as the poster of that embedded video on /zhp-terminal/pretovarvane, with credit and a link to the original.
