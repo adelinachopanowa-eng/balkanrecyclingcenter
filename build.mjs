@@ -195,6 +195,7 @@ async function build() {
     if (!SECTIONS[section]) throw new Error(`${file}: unknown section "${section}"`);
     let content = raw.slice(match[0].length).replaceAll('{{form_action}}', FORM_ACTION);
     if (content.includes('data-enquiry')) content += '\n<script src="/forms.js" defer></script>';
+    if (content.includes('video-embed')) content += '\n<script src="/video.js" defer></script>';
     const path = urlPath(file);
     const [ctaLabel, ctaHref] = SECTIONS[section].cta;
 
@@ -248,6 +249,7 @@ async function build() {
   await copyFile(join(src, 'styles.css'), join(out, 'styles.css'));
   await copyFile(join(src, 'favicon.svg'), join(out, 'favicon.svg'));
   await copyFile(join(src, 'forms.js'), join(out, 'forms.js'));
+  await copyFile(join(src, 'video.js'), join(out, 'video.js'));
   await cp(join(src, 'images'), join(out, 'images'), { recursive: true });
   console.log(`Built ${pages.length} pages into dist/`);
 }

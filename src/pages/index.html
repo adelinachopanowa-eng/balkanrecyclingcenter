@@ -160,18 +160,6 @@
 </div>
 </div>
 </section>
-<script>
-document.querySelectorAll('.video-embed').forEach(function (box) {
-  box.querySelector('.video-embed__play').addEventListener('click', function () {
-    var iframe = document.createElement('iframe');
-    iframe.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.videoId + '?autoplay=1&rel=0';
-    iframe.title = box.dataset.videoTitle;
-    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-    iframe.allowFullscreen = true;
-    box.replaceChildren(iframe);
-  });
-});
-</script>
 
 <section class="section section--subtle" id="process">
 <div class="container stack gap-48">
