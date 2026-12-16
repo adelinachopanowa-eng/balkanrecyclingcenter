@@ -91,7 +91,7 @@ const LANGS = {
     terminalHome: '/zhp-terminal',
     t_divisions: 'Направления',
     t_recycling: 'Рециклиране',
-    t_terminal: 'ЖП терминал<span class="division-bar__long">&nbsp;Военна рампа</span>',
+    t_terminal: 'ЖП терминал<span class="division-bar__long">&nbsp;за насипни товари</span>',
     t_phone_label: 'Телефон: 0877 775 577',
     phone_display: '0877 775 577',
     t_logo_label: 'Balkan Recycling Center – начало',
@@ -108,7 +108,7 @@ const LANGS = {
     terminalHome: '/en/rail-terminal',
     t_divisions: 'Divisions',
     t_recycling: 'Recycling',
-    t_terminal: '<span class="division-bar__long">Voenna Rampa&nbsp;</span>Rail Terminal',
+    t_terminal: '<span class="division-bar__long">Bulk Cargo&nbsp;</span>Rail Terminal',
     t_phone_label: 'Phone: +359 877 775 577',
     phone_display: '+359 877 775 577',
     t_logo_label: 'Balkan Recycling Center – home',
@@ -157,13 +157,13 @@ const ORGANIZATION = {
 };
 
 const TERMINAL_ID = `${SITE_URL}/zhp-terminal#terminal`;
-const TERMINAL_NAME = 'ЖП терминал Военна рампа';
+const TERMINAL_NAME = 'ЖП терминал за насипни товари';
 const TERMINAL_BG = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   '@id': TERMINAL_ID,
   name: TERMINAL_NAME,
-  alternateName: ['Voenna Rampa Rail Terminal', 'Balkan Recycling Center – ЖП терминал'],
+  alternateName: ['Bulk Cargo Rail Terminal', 'Balkan Recycling Center – ЖП терминал'],
   description:
     'Претоварване вагон – камион, разтоварване и товарене на вагони, временно съхранение и претегляне на насипни товари в София. Индустриален ЖП клон с възможност за товарене до 17 вагона наведнъж. Сертифицирани електронни везни ESIT: ЖП везна до 120 т и автокантар до 60 т.',
   url: `${SITE_URL}/zhp-terminal`,
