@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="bg">
+<html lang="{{lang}}">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WKGNDN8CKR"></script>
@@ -16,10 +16,9 @@
 <meta name="description" content="{{description}}">
 {{head}}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@600;700&amp;display=swap">
-<link rel="stylesheet" href="/styles.css">
+<link rel="apple-touch-icon" href="/images/logo-180.png">
+{{font_preload}}
+<link rel="stylesheet" href="{{styles_href}}">
 </head>
 <body class="{{body_class}}">
 {{header}}

@@ -1,18 +1,18 @@
 <header class="site-header">
 <div class="division-bar">
 <div class="container division-bar__inner">
-<nav class="division-bar__nav" aria-label="Направления">
-<a href="/" class="division-bar__link division-bar__link--recycling"{{division_recycling}}>Рециклиране</a>
-<a href="/zhp-terminal" class="division-bar__link division-bar__link--terminal"{{division_terminal}}>ЖП терминал<span class="division-bar__long">&nbsp;Военна рампа</span></a>
+<nav class="division-bar__nav" aria-label="{{t_divisions}}">
+<a href="{{home_href}}" class="division-bar__link division-bar__link--recycling"{{division_recycling}}>{{t_recycling}}</a>
+<a href="{{terminal_href}}" class="division-bar__link division-bar__link--terminal"{{division_terminal}}>{{t_terminal}}</a>
 </nav>
-<a href="tel:+359877775577" class="division-bar__phone" aria-label="Телефон: 0877 775 577">
+<a href="tel:+359877775577" class="division-bar__phone" aria-label="{{t_phone_label}}">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
-<span class="division-bar__phone-number">0877 775 577</span>
+<span class="division-bar__phone-number">{{phone_display}}</span>
 </a>
 </div>
 </div>
 <div class="container site-header__inner">
-<a href="/" class="logo" aria-label="Balkan Recycling Center – начало">
+<a href="{{home_href}}" class="logo" aria-label="{{t_logo_label}}">
 <svg width="44" height="44" viewBox="24 24 152 152" aria-hidden="true">
 <circle cx="136" cy="70" r="10" fill="#E8A93B"></circle>
 <path d="M160.6 135 A70 70 0 1 0 39.4 135 L76 94 L93 112 L116 80 Z" fill="none" stroke="#1B2A3F" stroke-width="9" stroke-linejoin="round"></path>
@@ -24,16 +24,16 @@
 <span class="logo__sub">RECYCLING CENTER</span>
 </span>
 </a>
-<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Отвори менюто">
+<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="{{t_menu_open}}" data-label-open="{{t_menu_open}}" data-label-close="{{t_menu_close}}">
 <svg class="menu-toggle__open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
 <svg class="menu-toggle__close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
 </button>
 <div class="site-header__right" id="site-menu">
-<nav class="site-nav" aria-label="Основно меню">
+<nav class="site-nav" aria-label="{{t_main_menu}}">
 {{nav}}
 </nav>
 <a href="{{cta_href}}" class="btn btn--primary">{{cta_label}}</a>
-<span class="lang"><span class="lang__current">БГ</span><span aria-hidden="true">/</span><a href="#" lang="en">EN</a></span>
+<span class="lang">{{lang_switch}}</span>
 </div>
 </div>
 </header>
@@ -44,7 +44,7 @@
   function setOpen(open) {
     header.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Затвори менюто' : 'Отвори менюто');
+    toggle.setAttribute('aria-label', open ? toggle.dataset.labelClose : toggle.dataset.labelOpen);
   }
   toggle.addEventListener('click', function () {
     setOpen(toggle.getAttribute('aria-expanded') !== 'true');
