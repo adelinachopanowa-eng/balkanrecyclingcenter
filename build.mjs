@@ -133,6 +133,7 @@ const ALTERNATES = new Map(
     ['/zhp-terminal/kantari', '/en/rail-terminal/weighbridges'],
     ['/zhp-terminal/tovari', '/en/rail-terminal/cargo'],
     ['/zhp-terminal/zapitvane', '/en/rail-terminal/enquiry'],
+    ['/politika-za-lichni-danni', '/en/privacy-policy'],
   ].flatMap(([bg, en]) => [
     [bg, { bg, en }],
     [en, { bg, en }],
@@ -393,6 +394,7 @@ async function build() {
     css: `/styles.css?v=${version(css)}`,
     forms: `/forms.js?v=${version(await read('forms.js'))}`,
     video: `/video.js?v=${version(await read('video.js'))}`,
+    consent: `/consent.js?v=${version(await read('consent.js'))}`,
   };
 
   await rm(out, { recursive: true, force: true });
@@ -458,6 +460,7 @@ async function build() {
     const html = layout
       .replace('{{lang}}', () => lang)
       .replace('{{styles_href}}', () => asset.css)
+      .replace('{{consent_src}}', () => asset.consent)
       .replace('{{font_preload}}', () => FONT_PRELOAD[lang])
       .replace('{{title}}', () => meta.title)
       .replace('{{description}}', () => escapeAttr(meta.description ?? ''))
@@ -496,6 +499,7 @@ async function build() {
   await copyFile(join(src, 'favicon.svg'), join(out, 'favicon.svg'));
   await copyFile(join(src, 'forms.js'), join(out, 'forms.js'));
   await copyFile(join(src, 'video.js'), join(out, 'video.js'));
+  await copyFile(join(src, 'consent.js'), join(out, 'consent.js'));
   await cp(join(src, 'images'), join(out, 'images'), {
     recursive: true,
     filter: (path) => !path.endsWith('webp.json') && !path.endsWith('.md'),
