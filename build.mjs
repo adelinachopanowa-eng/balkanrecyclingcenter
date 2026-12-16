@@ -17,6 +17,7 @@
 
 import { readFile, writeFile, readdir, mkdir, rm, copyFile, cp } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -27,6 +28,10 @@ export const SITE_URL = 'https://www.balkanrecyclingcenter.com';
 const DEFAULT_IMAGE = '/images/hero-site.jpg';
 
 const EMAIL = 'balkanrecyclingcenter@gmail.com';
+
+// IndexNow (Bing, Yandex, Seznam…): the key is published at /<key>.txt so
+// those search engines accept URL submissions for this site.
+const INDEXNOW_KEY = '146c55570299340a6449b722638b40a8';
 const TELEPHONE = '+359 877 775 577';
 
 // Formspree form that receives the enquiries from the site's three forms
@@ -147,6 +152,7 @@ const ORGANIZATION = {
   email: EMAIL,
   telephone: TELEPHONE,
   identifier: 'ЕИК 202547155',
+  logo: `${SITE_URL}/images/logo-512.png`,
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'ул. „Проф. Иван Георгов“ № 1',
@@ -155,6 +161,21 @@ const ORGANIZATION = {
     addressCountry: 'BG',
   },
 };
+
+const WEBSITE = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  name: 'Balkan Recycling Center',
+  alternateName: 'Балкански център за рециклиране',
+  url: `${SITE_URL}/`,
+  inLanguage: ['bg', 'en'],
+  publisher: { '@id': `${SITE_URL}/#organization` },
+};
+
+const MAP_URL =
+  'https://www.google.com/maps/search/?api=1&query=' +
+  encodeURIComponent('ул. Проф. Иван Георгов 1, 1220 София');
 
 const TERMINAL_ID = `${SITE_URL}/zhp-terminal#terminal`;
 const TERMINAL_NAME = 'ЖП терминал за насипни товари';
@@ -168,6 +189,7 @@ const TERMINAL_BG = {
     'Претоварване вагон – камион, разтоварване и товарене на вагони, временно съхранение и претегляне на насипни товари в София. Индустриален ЖП клон с възможност за товарене до 17 вагона наведнъж. Сертифицирани електронни везни ESIT: ЖП везна до 120 т и автокантар до 60 т.',
   url: `${SITE_URL}/zhp-terminal`,
   image: `${SITE_URL}/images/site-aerial.jpg`,
+  hasMap: MAP_URL,
   email: EMAIL,
   telephone: TELEPHONE,
   address: ORGANIZATION.address,
@@ -261,11 +283,31 @@ function faqSchema(content) {
   };
 }
 
+// BreadcrumbList from the page's visible <nav class="breadcrumb">: its links, then the page itself.
+function breadcrumbSchema(content, path) {
+  const nav = content.match(/<nav class="breadcrumb"[^>]*>([\s\S]*?)<\/nav>/);
+  if (!nav) return null;
+  const links = [...nav[1].matchAll(/<a href="([^"]+)">([\s\S]*?)<\/a>/g)].map(([, href, name]) => [stripTags(name), href]);
+  const current = stripTags(nav[1].replace(/<a [\s\S]*?<\/a>/g, '')).replace(/^\/\s*/, '').trim();
+  const items = [...links, [current, path]];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map(([name, href], i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name,
+      item: SITE_URL + href,
+    })),
+  };
+}
+
 function renderHead(meta, path, lang) {
   const url = SITE_URL + path;
   const image = SITE_URL + (meta.image ?? DEFAULT_IMAGE);
   const pair = ALTERNATES.get(path);
   const other = lang === 'bg' ? 'en' : 'bg';
+  if (meta.noindex) return '<meta name="robots" content="noindex">';
   return [
     `<link rel="canonical" href="${url}">`,
     ...(pair
@@ -287,6 +329,44 @@ function renderHead(meta, path, lang) {
   ].join('\n');
 }
 
+// Photos: every <img> that points at /images/*.jpg is served as WebP with a
+// srcset of the widths scripts/webp.py made (listed in src/images/webp.json).
+// The JPEGs stay for og:image and the JSON-LD.
+const WEBP = JSON.parse(await readFile(join(src, 'images', 'webp.json'), 'utf8'));
+// The body font files each page needs first: Cyrillic text plus Latin digits.
+const preload = (name) => `<link rel="preload" href="/fonts/${name}.woff2" as="font" type="font/woff2" crossorigin>`;
+const FONT_PRELOAD = {
+  bg: [preload('onest-cyrillic'), preload('onest-latin')].join('\n'),
+  en: preload('onest-latin'),
+};
+const HERO_SIZES = '(max-width: 1000px) 100vw, 50vw';
+const DEFAULT_SIZES = '(max-width: 1000px) 100vw, 40vw';
+
+function webpEntry(jpgPath) {
+  const key = jpgPath.replace(/^\/images\//, '').replace(/\.jpg$/, '');
+  return WEBP[key] ?? WEBP[key.replace(/-\d+$/, '')];
+}
+
+function useWebp(content, file) {
+  return content.replace(/<img\b[^>]*>/g, (tag) => {
+    const srcMatch = tag.match(/\ssrc="(\/images\/[^"]+\.jpg)"/);
+    if (!srcMatch) return tag;
+    const entry = webpEntry(srcMatch[1]);
+    if (!entry) throw new Error(`${file}: no WebP copies for ${srcMatch[1]} (run python3 scripts/webp.py)`);
+    const files = entry.files;
+    const fallback = (files.find(([w]) => w >= 960) ?? files[files.length - 1])[1];
+    const srcset = files.map(([w, href]) => `${href} ${w}w`).join(', ');
+    const isHero = /class="[^"]*\bt-(sub)?hero__photo\b/.test(tag);
+    let sizes = tag.match(/\ssizes="([^"]*)"/)?.[1];
+    if (isHero || !sizes || sizes === '100vw') sizes = isHero ? HERO_SIZES : sizes ?? DEFAULT_SIZES;
+    let out = tag
+      .replace(/\ssrcset="[^"]*"/, '')
+      .replace(/\ssizes="[^"]*"/, '')
+      .replace(srcMatch[0], ` src="${fallback}" srcset="${srcset}" sizes="${sizes}"`);
+    return out;
+  });
+}
+
 async function build() {
   const [layout, header, footerBg, footerEn] = await Promise.all([
     read('layout.html'),
@@ -295,6 +375,19 @@ async function build() {
     read(LANGS.en.footer),
   ]);
   const footers = { bg: footerBg, en: footerEn };
+
+  // Stylesheet and scripts get a ?v=<content hash> so browsers can cache them
+  // for a year (see vercel.json) and still fetch a new copy after a change.
+  const css = (await read('styles.css'))
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/^\s+/gm, '')
+    .replace(/\n{2,}/g, '\n');
+  const version = (text) => createHash('sha256').update(text).digest('hex').slice(0, 10);
+  const asset = {
+    css: `/styles.css?v=${version(css)}`,
+    forms: `/forms.js?v=${version(await read('forms.js'))}`,
+    video: `/video.js?v=${version(await read('video.js'))}`,
+  };
 
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
@@ -312,9 +405,9 @@ async function build() {
     const L = LANGS[lang];
     const section = meta.section ?? 'recycling';
     if (!L.sections[section]) throw new Error(`${file}: unknown section "${section}"`);
-    let content = raw.slice(match[0].length).replaceAll('{{form_action}}', FORM_ACTION);
-    if (content.includes('data-enquiry')) content += '\n<script src="/forms.js" defer></script>';
-    if (content.includes('video-embed')) content += '\n<script src="/video.js" defer></script>';
+    let content = useWebp(raw.slice(match[0].length).replaceAll('{{form_action}}', FORM_ACTION), file);
+    if (content.includes('data-enquiry')) content += `\n<script src="${asset.forms}" defer></script>`;
+    if (content.includes('video-embed')) content += `\n<script src="${asset.video}" defer></script>`;
     const [ctaLabel, ctaHref] = L.sections[section].cta;
     const pair = ALTERNATES.get(path);
     const langSwitch =
@@ -323,7 +416,7 @@ async function build() {
         : `<a href="${pair ? pair.bg : LANGS.bg.home}" lang="bg" hreflang="bg" title="Български">БГ</a><span aria-hidden="true">/</span><span class="lang__current">EN</span>`;
 
     const schemas = [];
-    if (path === LANGS[lang].home) schemas.push(ORGANIZATION);
+    if (path === LANGS[lang].home) schemas.push(ORGANIZATION, WEBSITE);
     if (meta.terminal) schemas.push(TERMINAL[lang]);
     if (meta.service) {
       schemas.push({
@@ -337,6 +430,8 @@ async function build() {
         areaServed: { '@type': 'Country', name: L.country },
       });
     }
+    const crumbs = breadcrumbSchema(content, path);
+    if (crumbs) schemas.push(crumbs);
     const faq = faqSchema(content);
     if (faq) schemas.push(faq);
 
@@ -356,6 +451,8 @@ async function build() {
 
     const html = layout
       .replace('{{lang}}', () => lang)
+      .replace('{{styles_href}}', () => asset.css)
+      .replace('{{font_preload}}', () => FONT_PRELOAD[lang])
       .replace('{{title}}', () => meta.title)
       .replace('{{description}}', () => escapeAttr(meta.description ?? ''))
       .replace('{{head}}', () => [renderHead(meta, path, lang), ...schemas.map(jsonLd)].join('\n'))
@@ -366,22 +463,38 @@ async function build() {
 
     await mkdir(dirname(join(out, file)), { recursive: true });
     await writeFile(join(out, file), html);
-    if (!meta.noindex) sitemap.push(SITE_URL + path);
+    if (!meta.noindex) sitemap.push(path);
   }
 
   await writeFile(
     join(out, 'sitemap.xml'),
-    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-      sitemap.map((loc) => `  <url><loc>${loc}</loc></url>`).join('\n') +
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
+      sitemap
+        .map((path) => {
+          const pair = ALTERNATES.get(path);
+          const alternates = pair
+            ? [['bg', pair.bg], ['en', pair.en], ['x-default', pair.bg]]
+                .map(([hl, href]) => `\n    <xhtml:link rel="alternate" hreflang="${hl}" href="${SITE_URL + href}"/>`)
+                .join('')
+            : '';
+          return `  <url>\n    <loc>${SITE_URL + path}</loc>${alternates}\n  </url>`;
+        })
+        .join('\n') +
       '\n</urlset>\n',
   );
   await writeFile(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+  await writeFile(join(out, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
 
-  await copyFile(join(src, 'styles.css'), join(out, 'styles.css'));
+  await writeFile(join(out, 'styles.css'), css); // comments and indentation removed above
   await copyFile(join(src, 'favicon.svg'), join(out, 'favicon.svg'));
   await copyFile(join(src, 'forms.js'), join(out, 'forms.js'));
   await copyFile(join(src, 'video.js'), join(out, 'video.js'));
-  await cp(join(src, 'images'), join(out, 'images'), { recursive: true });
+  await cp(join(src, 'images'), join(out, 'images'), {
+    recursive: true,
+    filter: (path) => !path.endsWith('webp.json') && !path.endsWith('.md'),
+  });
+  await cp(join(src, 'fonts'), join(out, 'fonts'), { recursive: true });
   console.log(`Built ${pages.length} pages into dist/`);
 }
 

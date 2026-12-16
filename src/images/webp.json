@@ -1,0 +1,396 @@
+{
+ "battery-collection": {
+  "files": [
+   [
+    480,
+    "/images/battery-collection-480.webp"
+   ],
+   [
+    800,
+    "/images/battery-collection-800.webp"
+   ]
+  ],
+  "height": 1200,
+  "width": 800
+ },
+ "cargo/grain": {
+  "files": [
+   [
+    480,
+    "/images/cargo/grain-480.webp"
+   ],
+   [
+    800,
+    "/images/cargo/grain-800.webp"
+   ]
+  ],
+  "height": 600,
+  "width": 800
+ },
+ "cargo/gravel": {
+  "files": [
+   [
+    480,
+    "/images/cargo/gravel-480.webp"
+   ],
+   [
+    800,
+    "/images/cargo/gravel-800.webp"
+   ]
+  ],
+  "height": 600,
+  "width": 800
+ },
+ "cargo/salt": {
+  "files": [
+   [
+    480,
+    "/images/cargo/salt-480.webp"
+   ],
+   [
+    800,
+    "/images/cargo/salt-800.webp"
+   ]
+  ],
+  "height": 600,
+  "width": 800
+ },
+ "cargo/sand": {
+  "files": [
+   [
+    480,
+    "/images/cargo/sand-480.webp"
+   ],
+   [
+    800,
+    "/images/cargo/sand-800.webp"
+   ]
+  ],
+  "height": 600,
+  "width": 800
+ },
+ "hero-site": {
+  "files": [
+   [
+    640,
+    "/images/hero-site-640.webp"
+   ],
+   [
+    800,
+    "/images/hero-site-800.webp"
+   ],
+   [
+    960,
+    "/images/hero-site-960.webp"
+   ],
+   [
+    1280,
+    "/images/hero-site-1280.webp"
+   ],
+   [
+    1600,
+    "/images/hero-site-1600.webp"
+   ]
+  ],
+  "height": 1350,
+  "width": 1800
+ },
+ "powerhand-video": {
+  "files": [
+   [
+    640,
+    "/images/powerhand-video-640.webp"
+   ],
+   [
+    800,
+    "/images/powerhand-video-800.webp"
+   ],
+   [
+    960,
+    "/images/powerhand-video-960.webp"
+   ],
+   [
+    1280,
+    "/images/powerhand-video-1280.webp"
+   ]
+  ],
+  "height": 720,
+  "width": 1280
+ },
+ "sennebogen": {
+  "files": [
+   [
+    640,
+    "/images/sennebogen-640.webp"
+   ],
+   [
+    800,
+    "/images/sennebogen-800.webp"
+   ],
+   [
+    960,
+    "/images/sennebogen-960.webp"
+   ],
+   [
+    1280,
+    "/images/sennebogen-1280.webp"
+   ],
+   [
+    1600,
+    "/images/sennebogen-1600.webp"
+   ]
+  ],
+  "height": 1113,
+  "width": 1600
+ },
+ "site-aerial": {
+  "files": [
+   [
+    640,
+    "/images/site-aerial-640.webp"
+   ],
+   [
+    800,
+    "/images/site-aerial-800.webp"
+   ],
+   [
+    960,
+    "/images/site-aerial-960.webp"
+   ],
+   [
+    1280,
+    "/images/site-aerial-1280.webp"
+   ],
+   [
+    1600,
+    "/images/site-aerial-1600.webp"
+   ]
+  ],
+  "height": 755,
+  "width": 1600
+ },
+ "site-loading-wagons": {
+  "files": [
+   [
+    640,
+    "/images/site-loading-wagons-640.webp"
+   ],
+   [
+    800,
+    "/images/site-loading-wagons-800.webp"
+   ],
+   [
+    960,
+    "/images/site-loading-wagons-960.webp"
+   ],
+   [
+    1280,
+    "/images/site-loading-wagons-1280.webp"
+   ],
+   [
+    1600,
+    "/images/site-loading-wagons-1600.webp"
+   ]
+  ],
+  "height": 1215,
+  "width": 1620
+ },
+ "streams/batteries": {
+  "files": [
+   [
+    480,
+    "/images/streams/batteries-480.webp"
+   ],
+   [
+    800,
+    "/images/streams/batteries-800.webp"
+   ]
+  ],
+  "height": 600,
+  "width": 800
+ },
+ "streams/elv": {
+  "files": [
+   [
+    480,
+    "/images/streams/elv-480.webp"
+   ],
+   [
+    800,
+    "/images/streams/elv-800.webp"
+   ]
+  ],
+  "height": 600,
+  "width": 800
+ },
+ "streams/metals": {
+  "files": [
+   [
+    480,
+    "/images/streams/metals-480.webp"
+   ],
+   [
+    800,
+    "/images/streams/metals-800.webp"
+   ]
+  ],
+  "height": 600,
+  "width": 800
+ },
+ "streams/packaging": {
+  "files": [
+   [
+    480,
+    "/images/streams/packaging-480.webp"
+   ],
+   [
+    800,
+    "/images/streams/packaging-800.webp"
+   ]
+  ],
+  "height": 600,
+  "width": 800
+ },
+ "streams/tyres": {
+  "files": [
+   [
+    480,
+    "/images/streams/tyres-480.webp"
+   ],
+   [
+    800,
+    "/images/streams/tyres-800.webp"
+   ]
+  ],
+  "height": 600,
+  "width": 800
+ },
+ "streams/weee-1": {
+  "files": [
+   [
+    480,
+    "/images/streams/weee-1-480.webp"
+   ],
+   [
+    800,
+    "/images/streams/weee-1-800.webp"
+   ]
+  ],
+  "height": 600,
+  "width": 800
+ },
+ "streams/weee-2": {
+  "files": [
+   [
+    480,
+    "/images/streams/weee-2-480.webp"
+   ],
+   [
+    800,
+    "/images/streams/weee-2-800.webp"
+   ]
+  ],
+  "height": 600,
+  "width": 800
+ },
+ "terminal-loading": {
+  "files": [
+   [
+    640,
+    "/images/terminal-loading-640.webp"
+   ],
+   [
+    800,
+    "/images/terminal-loading-800.webp"
+   ],
+   [
+    960,
+    "/images/terminal-loading-960.webp"
+   ],
+   [
+    1280,
+    "/images/terminal-loading-1280.webp"
+   ],
+   [
+    1600,
+    "/images/terminal-loading-1600.webp"
+   ]
+  ],
+  "height": 1184,
+  "width": 1776
+ },
+ "terminal-siding": {
+  "files": [
+   [
+    640,
+    "/images/terminal-siding-640.webp"
+   ],
+   [
+    800,
+    "/images/terminal-siding-800.webp"
+   ],
+   [
+    960,
+    "/images/terminal-siding-960.webp"
+   ],
+   [
+    1280,
+    "/images/terminal-siding-1280.webp"
+   ],
+   [
+    1600,
+    "/images/terminal-siding-1600.webp"
+   ]
+  ],
+  "height": 1326,
+  "width": 1920
+ },
+ "terminal-wagons-truck": {
+  "files": [
+   [
+    640,
+    "/images/terminal-wagons-truck-640.webp"
+   ],
+   [
+    800,
+    "/images/terminal-wagons-truck-800.webp"
+   ],
+   [
+    960,
+    "/images/terminal-wagons-truck-960.webp"
+   ],
+   [
+    1280,
+    "/images/terminal-wagons-truck-1280.webp"
+   ],
+   [
+    1600,
+    "/images/terminal-wagons-truck-1600.webp"
+   ]
+  ],
+  "height": 1469,
+  "width": 1920
+ },
+ "video-bunker": {
+  "files": [
+   [
+    640,
+    "/images/video-bunker-640.webp"
+   ],
+   [
+    800,
+    "/images/video-bunker-800.webp"
+   ],
+   [
+    960,
+    "/images/video-bunker-960.webp"
+   ],
+   [
+    1280,
+    "/images/video-bunker-1280.webp"
+   ]
+  ],
+  "height": 720,
+  "width": 1280
+ }
+}
