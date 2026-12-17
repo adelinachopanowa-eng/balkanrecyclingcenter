@@ -1678,3 +1678,52 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .t-cta .btn { width: 100%; }
   .terminal-band__facts dd { font-size: 20px; }
 }
+
+/* ---------- Privacy notice under forms ---------- */
+.form__note { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 20px; color: var(--text-muted); }
+.form__note a { color: inherit; text-decoration: underline; }
+
+/* ---------- Long text pages (privacy policy) ---------- */
+.prose { max-width: 72ch; color: var(--text-body); font-size: 17px; line-height: 28px; }
+.prose > :first-child { margin-top: 0; }
+.prose h2 { margin: 48px 0 12px; color: var(--text); font-size: 22px; line-height: 30px; font-weight: 700; }
+.prose p { margin: 0 0 14px; }
+.prose ul { margin: 0 0 14px; padding-left: 22px; }
+.prose li { margin-bottom: 8px; }
+.prose strong { color: var(--text); }
+.prose a { color: var(--action); }
+.prose code { font-size: 0.9em; padding: 1px 6px; border-radius: var(--radius-sm); background: var(--bg-subtle); }
+.prose__date { font-size: 15px; color: var(--text-muted); }
+
+/* ---------- Cookie banner ---------- */
+.cookie-banner {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 100;
+  width: min(440px, calc(100% - 32px));
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--hero-bg);
+  color: #FFFFFF;
+  box-shadow: 0 12px 32px rgba(19, 32, 54, 0.35);
+}
+.cookie-banner__text { margin: 0 0 16px; font-size: 15px; line-height: 23px; }
+.cookie-banner__text a { color: var(--brand-mint); }
+.cookie-banner__actions { display: flex; gap: 12px; }
+.cookie-banner__btn {
+  flex: 1 1 0;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: #FFFFFF;
+  color: var(--brand-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cookie-banner__btn:hover { background: var(--bg-muted); }
+.cookie-banner__btn:focus-visible { outline: 3px solid var(--brand-mint); outline-offset: 2px; }
+@media print { .cookie-banner { display: none; } }
