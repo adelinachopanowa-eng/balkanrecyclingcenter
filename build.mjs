@@ -500,6 +500,7 @@ async function build() {
   await copyFile(join(src, 'forms.js'), join(out, 'forms.js'));
   await copyFile(join(src, 'video.js'), join(out, 'video.js'));
   await copyFile(join(src, 'consent.js'), join(out, 'consent.js'));
+  await copyFile(join(src, 'llms.txt'), join(out, 'llms.txt')); // summary of the site for AI assistants (llmstxt.org)
   await cp(join(src, 'images'), join(out, 'images'), {
     recursive: true,
     filter: (path) => !path.endsWith('webp.json') && !path.endsWith('.md'),
